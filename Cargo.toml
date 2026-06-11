@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hive-core",
+    "crates/hive-engine",
+    "crates/hive-ai",
+    "crates/hive-net",
+    "crates/hive-master",
+    "crates/hive",
+]
+
+[workspace.package]
+version = "3.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+hive-core = { path = "crates/hive-core" }
+hive-engine = { path = "crates/hive-engine" }
+hive-ai = { path = "crates/hive-ai" }
+hive-net = { path = "crates/hive-net" }
+hive-master = { path = "crates/hive-master" }
+
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+bincode = "1.3"
+sha2 = "0.10"
+hex = "0.4"
+ed25519-dalek = "2"
+rand = "0.8"
+aes-gcm = "0.10"
+argon2 = "0.5"
+aho-corasick = "1"
+goblin = "0.9"
+rayon = "1"
+walkdir = "2"
+tokio = { version = "1", features = ["full"] }
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring", "log"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging"] }
+rcgen = "0.13"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tempfile = "3"

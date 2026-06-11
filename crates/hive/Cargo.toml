@@ -1,0 +1,31 @@
+[package]
+name = "hive"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hive"
+path = "src/main.rs"
+
+[dependencies]
+hive-core.workspace = true
+hive-engine.workspace = true
+hive-ai.workspace = true
+hive-net.workspace = true
+hive-master.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+bincode.workspace = true
+aes-gcm.workspace = true
+tokio.workspace = true
+quinn.workspace = true
+ed25519-dalek.workspace = true
+rand.workspace = true
+hex.workspace = true
+walkdir.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tempfile.workspace = true
+notify = "8.2.0"

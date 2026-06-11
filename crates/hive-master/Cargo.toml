@@ -1,0 +1,21 @@
+[package]
+name = "hive-master"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hive-core.workspace = true
+hive-net.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+bincode.workspace = true
+tokio.workspace = true
+quinn.workspace = true
+ed25519-dalek.workspace = true
+rand.workspace = true
+hex.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

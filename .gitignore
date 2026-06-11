@@ -1,0 +1,63 @@
+# =============================================================================
+# Hive v3 — do not commit runtime secrets, quarantine payloads, or build output
+# =============================================================================
+
+# --- Rust build artifacts ---
+/target/
+**/*.rs.bk
+*.pdb
+
+# --- Hive master state (signing key, TLS cert, consensus ledger) ---
+.hive-master/
+**/master.db
+
+# --- Hive node runtime data (identity keys, pins, caches, outbox) ---
+.hive-*/
+**/trust.db
+**/identity.key
+**/master.key
+**/master.cert
+**/config.cache
+**/outbox.bin
+
+# --- Quarantine (may contain real malware samples / sealed payloads) ---
+**/quarantine/
+**/*.qtn
+
+# --- Environment and local secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+*.credentials.json
+
+# --- Local watch / scan directories (operator-created test samples) ---
+watch/
+samples/
+malware-samples/
+test-samples/
+
+# --- IDE / editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# --- Logs and temp ---
+*.log
+*.tmp
+*.temp
